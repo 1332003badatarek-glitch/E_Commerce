@@ -1,57 +1,35 @@
 import 'package:dio/dio.dart';
+import 'package:e_commerce/core/cache/cache_constants.dart';
 import 'package:e_commerce/core/network/api_constants.dart';
 import '../cache/secure_storage_interface.dart';
 
 class AuthInterceptor extends Interceptor {
   final SecureStorage _secureStorage;
-  final Dio _refreshDio = Dio();
 
-   AuthInterceptor(this._secureStorage);
+  AuthInterceptor(this._secureStorage);
 
   @override
   void onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _secureStorage.getSecureData(ApiConstants.accessToken);
-    if (token != null) {
-      options.headers['Authorization'] = 'Bearer $token';
+    try {
+      final token = await _secureStorage.getSecureData(CacheConstants.token);
+
+      if (token != null && token.isNotEmpty) {
+        options.headers[ApiConstants.tokenHeaderKey] = token;
+      }
+
+      handler.next(options);
+    } catch (error) {
+      handler.reject(DioException(requestOptions: options, error: error));
     }
-    return handler.next(options);
   }
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
     if (err.response?.statusCode == 401) {
-      try {
-        final refreshToken = await _secureStorage.getSecureData(
-          ApiConstants.refreshToken,
-        );
-
-        if (refreshToken != null) {
-          final response = await _refreshDio.post(
-            ApiConstants.refreshTokenEndpoint,
-            data: {ApiConstants.refreshToken: refreshToken},
-          );
-
-          if (response.statusCode == 200) {
-            final newToken = response.data[ApiConstants.accessToken];
-            await _secureStorage.saveSecureData(
-              key: ApiConstants.accessToken,
-              value: newToken,
-            );
-
-            final options = err.requestOptions;
-            options.headers['Authorization'] = 'Bearer $newToken';
-
-            final originResponse = await Dio().fetch(options);
-            return handler.resolve(originResponse);
-          }
-        }
-      } catch (e) {
-        await _secureStorage.removeSecureData(key: ApiConstants.accessToken);
-        await _secureStorage.removeSecureData(key: ApiConstants.refreshToken);
-      }
+      await _secureStorage.removeSecureData(key: CacheConstants.token);
     }
 
     return handler.next(err);

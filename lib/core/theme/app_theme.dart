@@ -1,92 +1,150 @@
-import 'package:e_commerce/core/theme/app_text_syles.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_dimensions.dart';
+import 'app_text_styles.dart';
 
+/// AppTheme provides the Material 3 theme configuration for the application,
+/// meticulously extracted from the Figma Design System.
+///
+/// Ensures clean separation of concerns, consistent component styling,
+/// and adherence to Flutter and Dart best practices.
 class AppTheme {
+  // Private constructor to prevent instantiation.
+  AppTheme._();
+
+  /// Returns the configured light [ThemeData] according to the Figma specs.
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.customWhite,
       brightness: Brightness.light,
-      fontFamily: 'Montserrat',
+      primaryColor: AppColors.primary,
+      scaffoldBackgroundColor: AppColors.background,
+      fontFamily: AppTextStyles.fontFamilyDefault,
 
-      textTheme: TextTheme(
-        displayLarge: AppTextStyles.font36BoldBlack,
-        headlineLarge: AppTextStyles.font36BoldBlack,
-
-        headlineMedium: AppTextStyles.font18SemiBoldBlack,
-
-        titleMedium: AppTextStyles.font14SemiBoldBlack,
-
-        bodyLarge: AppTextStyles.font12MediumBlack,
-        bodySmall: AppTextStyles.font12SemiBoldPrimary,
-
-        bodyMedium: AppTextStyles.font12RegularGrey,
-
-        labelSmall: AppTextStyles.font10RegularDiscountBlack,
-        titleSmall: AppTextStyles.font14SimiBoldWhite,
-      ),
-
-      appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        titleTextStyle: AppTextStyles.font18SemiBoldBlack,
-        iconTheme: const IconThemeData(color: AppColors.black),
-      ),
-
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
+      // ==========================================
+      // Color Scheme (Material 3)
+      // ==========================================
+      colorScheme: const ColorScheme(
+        brightness: Brightness.light,
         primary: AppColors.primary,
-        onPrimary: AppColors.white,
-        surface: AppColors.white,
-        error: AppColors.primary,
+        onPrimary: AppColors.textWhite,
+        primaryContainer: AppColors.primaryLight,
+        onPrimaryContainer: AppColors.textPrimary,
+        secondary: AppColors.secondary,
+        onSecondary: AppColors.textWhite,
+        secondaryContainer: AppColors.surface,
+        onSecondaryContainer: AppColors.textPrimary,
+        error: AppColors.error,
+        onError: AppColors.textWhite,
+        surface: AppColors.surfaceWhite,
+        onSurface: AppColors.textPrimary,
+        onSurfaceVariant: AppColors.textSecondary,
+        outline: AppColors.border,
+        outlineVariant: AppColors.borderLight,
       ),
 
+      // ==========================================
+      // Typography Scale
+      // ==========================================
+      textTheme: const TextTheme(
+        displayLarge: AppTextStyles.displayHero52Bold,
+        displayMedium: AppTextStyles.displayHero50Bold,
+        displaySmall: AppTextStyles.heading36Bold,
+        headlineLarge: AppTextStyles.heading28Bold,
+        headlineMedium: AppTextStyles.heading24Bold,
+        headlineSmall: AppTextStyles.title18SemiBold,
+        titleLarge: AppTextStyles.subtitle19Light,
+        titleMedium: AppTextStyles.title16Medium,
+        titleSmall: AppTextStyles.buttonMedium16Light,
+        bodyLarge: AppTextStyles.body16Regular,
+        bodyMedium: AppTextStyles.body14Regular,
+        bodySmall: AppTextStyles.caption12Regular,
+        labelLarge: AppTextStyles.buttonLarge22Light,
+        labelMedium: AppTextStyles.label14SemiBold,
+        labelSmall: AppTextStyles.caption12Regular,
+      ),
+
+      // ==========================================
+      // Input Fields & Forms (Figma: #F8F8F8 fill, rounded-pill)
+      // ==========================================
       inputDecorationTheme: InputDecorationTheme(
-        isDense: true,
-        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         filled: true,
-        fillColor: AppColors.customWhite,
-
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.darkGrey, width: 1.3),
-          borderRadius: BorderRadius.circular(10),
+        fillColor: AppColors.surface,
+        contentPadding: AppDimensions.paddingInput,
+        hintStyle: AppTextStyles.inputPlaceholder14Medium,
+        labelStyle: AppTextStyles.inputText14Medium,
+        errorStyle: AppTextStyles.inputError12Medium,
+        border: const OutlineInputBorder(
+          borderRadius: AppDimensions.borderRadiusPill,
+          borderSide: BorderSide.none,
         ),
-
-        focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.3),
-          borderRadius: BorderRadius.circular(10),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: AppDimensions.borderRadiusPill,
+          borderSide: BorderSide.none,
         ),
-        errorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: AppColors.red, width: 1.3),
-
-          borderRadius: BorderRadius.circular(10),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: AppDimensions.borderRadiusPill,
+          borderSide: BorderSide(
+            color: AppColors.borderFocus,
+            width: 1.5,
+          ),
         ),
-        errorStyle: AppTextStyles.font12SemiBoldPrimary.copyWith(
-          color: AppColors.red,
+        errorBorder: const OutlineInputBorder(
+          borderRadius: AppDimensions.borderRadiusPill,
+          borderSide: BorderSide(
+            color: AppColors.error,
+            width: 1.5,
+          ),
         ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(color: AppColors.red, width: 1.3),
-
-          borderRadius: BorderRadius.circular(10),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderRadius: AppDimensions.borderRadiusPill,
+          borderSide: BorderSide(
+            color: AppColors.error,
+            width: 1.5,
+          ),
         ),
-        hintStyle: AppTextStyles.font14SemiBoldGrey,
       ),
 
+      // ==========================================
+      // Elevated Buttons (Figma: Next/Done button - 61px height, 16px radius)
+      // ==========================================
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.white,
-
-          minimumSize: Size(double.infinity, 55),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          textStyle: AppTextStyles.font20SimiBoldWhite,
+          foregroundColor: AppColors.textWhite,
+          disabledBackgroundColor: AppColors.primaryLight,
+          disabledForegroundColor: AppColors.textWhite.withValues(alpha: 0.7),
           elevation: 0,
+          minimumSize: const Size(
+            double.infinity,
+            AppDimensions.buttonHeightLarge,
+          ),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppDimensions.borderRadiusLarge,
+          ),
+          textStyle: AppTextStyles.buttonLarge22Light,
         ),
+      ),
+
+      // ==========================================
+      // App Bar Theme
+      // ==========================================
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: AppColors.textPrimary),
+        titleTextStyle: AppTextStyles.title18SemiBold,
+      ),
+
+      // ==========================================
+      // Divider Theme
+      // ==========================================
+      dividerTheme: const DividerThemeData(
+        color: AppColors.borderLight,
+        thickness: 1,
+        space: 1,
       ),
     );
   }

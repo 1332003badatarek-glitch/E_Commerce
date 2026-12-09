@@ -1,5 +1,5 @@
-// features/auth/data/models/sign_up_request_body.dart
 import 'package:json_annotation/json_annotation.dart';
+
 part 'sign_up_request_body.g.dart';
 
 @JsonSerializable()
@@ -7,13 +7,15 @@ class SignUpRequestBody {
   final String name;
   final String email;
   final String password;
-  final String avatar;
+  final String rePassword;
+  final String phone;
 
   SignUpRequestBody({
     required this.name,
     required this.email,
     required this.password,
-    required this.avatar,
+    required this.rePassword,
+    required this.phone,
   });
 
   factory SignUpRequestBody.fromJson(Map<String, dynamic> json) =>

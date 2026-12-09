@@ -1,29 +1,34 @@
 import 'package:dartz/dartz.dart';
 import 'package:e_commerce/core/errors/failure.dart';
-import 'package:e_commerce/core/use_cases/use_case_interface.dart';
-import 'package:e_commerce/features/user/domain/entities/user_entity.dart';
 import 'package:e_commerce/features/auth/domain/repo/auth_repo.dart';
+import 'package:e_commerce/features/user/domain/entities/user_entity.dart';
+import 'package:equatable/equatable.dart';
 
-class SignUpUseCase extends UseCase<UserEntity, SignUpParams> {
-  final AuthRepo repository;
+class SignUpUseCase {
+  final AuthRepo _authRepo;
 
-  SignUpUseCase(this.repository);
-  @override
-  Future<Either<Failure, UserEntity>> call(SignUpParams signUpParams) {
-    return repository.signUp(signUpParams);
+  SignUpUseCase(this._authRepo);
+
+  Future<Either<Failure, UserEntity>> call(SignUpParams params) async {
+    return await _authRepo.signUp(params);
   }
 }
 
-class SignUpParams {
+class SignUpParams extends Equatable {
   final String name;
   final String email;
   final String password;
-  final String? avatarUrl;
+  final String rePassword;
+  final String phone;
 
   const SignUpParams({
     required this.name,
     required this.email,
     required this.password,
-     this.avatarUrl,
+    required this.rePassword,
+    required this.phone,
   });
+
+  @override
+  List<Object?> get props => [name, email, password, rePassword, phone];
 }

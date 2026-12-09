@@ -1,12 +1,14 @@
 class AppValidators {
+  AppValidators._();
+
   static String? validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
+    final trimmedValue = value?.trim();
+    if (trimmedValue == null || trimmedValue.isEmpty) {
       return 'Please enter your email';
     }
 
     final emailRegExp = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-
-    if (!emailRegExp.hasMatch(value)) {
+    if (!emailRegExp.hasMatch(trimmedValue)) {
       return 'Please enter a valid email address';
     }
 
@@ -26,14 +28,33 @@ class AppValidators {
   }
 
   static String? validateConfirmPassword(String? value, String? password) {
+    if (value == null || value.isEmpty) {
+      return 'Please confirm your password';
+    }
+
     if (value != password) {
       return 'Passwords do not match';
     }
+
     return null;
   }
 
-  static String? validateRequired(String? value, String? fieldName) {
-    if (value == null || value.isEmpty) {
+  static String? validatePhone(String? value) {
+    final trimmedValue = value?.trim();
+    if (trimmedValue == null || trimmedValue.isEmpty) {
+      return 'Please enter your phone number';
+    }
+
+    final phoneRegExp = RegExp(r'^[0-9]{10,15}$');
+    if (!phoneRegExp.hasMatch(trimmedValue)) {
+      return 'Please enter a valid phone number';
+    }
+
+    return null;
+  }
+
+  static String? validateRequired(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
       return 'Please enter your $fieldName';
     }
     return null;

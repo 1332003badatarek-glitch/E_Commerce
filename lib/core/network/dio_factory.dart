@@ -24,13 +24,13 @@ class DioFactory {
         ),
       );
 
-      addDioInterceptors(authInterceptor);
+      _addDioInterceptors(authInterceptor);
       return _dio!;
     }
     return _dio!;
   }
 
-  static void addDioInterceptors(AuthInterceptor authInterceptor) {
+  static void _addDioInterceptors(AuthInterceptor authInterceptor) {
     _dio?.interceptors.add(authInterceptor);
 
     _dio?.interceptors.add(
