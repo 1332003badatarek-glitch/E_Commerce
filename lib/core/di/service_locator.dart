@@ -6,6 +6,7 @@ import 'package:e_commerce/features/auth/domain/use_cases/sign_out_use_case.dart
 import 'package:e_commerce/features/auth/domain/use_cases/sign_up_use_case.dart';
 import 'package:e_commerce/features/auth/presentation/manager/sign_in/sign_in_cubit.dart';
 import 'package:e_commerce/features/auth/presentation/manager/sign_up/sign_up_cubit.dart';
+import 'package:e_commerce/features/layout/presentation/manager/navigation_cubit/navigation_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -64,6 +65,10 @@ Future<void> setupServiceLocator() async {
 
   getIt.registerFactory(() => SignInCubit(getIt()));
   getIt.registerFactory(() => SignUpCubit(getIt()));
+
+  //! main layout feature
+
+  getIt.registerFactory(() => NavigationCubit());
 
   // //! Categories feature
 

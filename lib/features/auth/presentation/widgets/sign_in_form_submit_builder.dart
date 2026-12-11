@@ -17,7 +17,7 @@ class SignInFormSubmitBuilder extends StatelessWidget {
         if (state is SignInSuccess) {
           Navigator.pushNamedAndRemoveUntil(
             context,
-            RoutesNames.mainView,
+            RoutesNames.mainLayoutView,
             (route) => false,
           );
           AppSnackBar.showSuccess(context, 'Welcome back');

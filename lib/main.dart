@@ -15,7 +15,9 @@ void main() async {
   FlutterNativeSplash.remove();
   runApp(
     Eshop(
-      initialRoute: isLoggedIn ? RoutesNames.mainView : RoutesNames.signInView,
+      initialRoute: isLoggedIn
+          ? RoutesNames.mainLayoutView
+          : RoutesNames.signInView,
     ),
   );
 }

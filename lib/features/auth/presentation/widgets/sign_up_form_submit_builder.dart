@@ -16,7 +16,7 @@ class SignUpFormSubmitBuilder extends StatelessWidget {
         if (state is SignUpSuccess) {
           Navigator.pushNamedAndRemoveUntil(
             context,
-            RoutesNames.mainView,
+            RoutesNames.mainLayoutView,
             (route) => false,
           );
           AppSnackBar.showSuccess(context, 'Account created with successful');

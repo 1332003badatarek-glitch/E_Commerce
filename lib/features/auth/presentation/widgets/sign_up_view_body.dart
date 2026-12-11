@@ -1,4 +1,3 @@
-import 'package:e_commerce/core/routing/app_router.dart';
 import 'package:e_commerce/core/routing/routes_names.dart';
 import 'package:e_commerce/features/auth/presentation/widgets/sign_in_or_sign_up_option_widget.dart';
 import 'package:e_commerce/features/auth/presentation/widgets/sign_up_form.dart';
