@@ -18,7 +18,7 @@ class SignUpViewBodyBackground extends StatelessWidget {
           width: 303,
           height: 375,
           child: SvgPicture.asset(
-            AppConstants.blobTopLeftLight,
+            AppConstants.signUpTopLeftBubble,
             fit: BoxFit.contain,
           ),
         ),
@@ -29,7 +29,7 @@ class SignUpViewBodyBackground extends StatelessWidget {
           width: 244,
           height: 267,
           child: SvgPicture.asset(
-            AppConstants.blobRightPrimary,
+            AppConstants.signUpTopRightBubble,
             fit: BoxFit.contain,
           ),
         ),

@@ -1,9 +1,9 @@
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_text_styles.dart';
+import '../theme/theme_context_extension.dart';
 import 'custom_text_form_field.dart';
 
 class PhoneTextFormField extends StatefulWidget {
@@ -66,16 +66,19 @@ class _PhoneTextFormFieldState extends State<PhoneTextFormField> {
         _notifyFullPhone();
       },
       countryListTheme: CountryListThemeData(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.colorScheme.surface,
         bottomSheetHeight: 500,
         textStyle: AppTextStyles.body14Regular,
         searchTextStyle: AppTextStyles.inputText14Medium,
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppDimensions.radiusLarge),
         ),
-        inputDecoration: const InputDecoration(
+        inputDecoration: InputDecoration(
           hintText: 'Search country...',
-          prefixIcon: Icon(Icons.search, color: AppColors.textSecondary),
+          prefixIcon: Icon(
+            Icons.search,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     );
@@ -110,13 +113,17 @@ class _PhoneTextFormFieldState extends State<PhoneTextFormField> {
                 style: const TextStyle(fontSize: 18),
               ),
               const SizedBox(width: 6),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 16,
-                color: AppColors.textPrimary,
+                color: context.colorScheme.onSurface,
               ),
               const SizedBox(width: 12),
-              Container(width: 1, height: 24, color: AppColors.border),
+              Container(
+                width: 1,
+                height: 24,
+                color: context.colorScheme.outline,
+              ),
               const SizedBox(width: 10),
             ],
           ),

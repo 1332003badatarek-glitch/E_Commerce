@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../theme/theme_context_extension.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController? controller;
@@ -62,8 +62,10 @@ class CustomTextFormField extends StatelessWidget {
       enabled: enabled,
       onTap: onTap,
       maxLines: maxLines,
-      style: AppTextStyles.inputText14Medium,
-      cursorColor: AppColors.primary,
+      style: AppTextStyles.inputText14Medium.copyWith(
+        color: context.colorScheme.onSurface,
+      ),
+      cursorColor: context.colorScheme.primary,
       decoration: InputDecoration(
         hintText: hintText,
         labelText: labelText,

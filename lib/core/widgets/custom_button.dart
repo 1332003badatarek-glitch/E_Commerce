@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_text_styles.dart';
+import '../theme/theme_context_extension.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -55,13 +55,13 @@ class CustomButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: customStyle,
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 24,
                 height: 24,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    AppColors.textWhite,
+                    foregroundColor ?? context.colorScheme.onPrimary,
                   ),
                 ),
               )
@@ -70,7 +70,7 @@ class CustomButton extends StatelessWidget {
                 style:
                     textStyle ??
                     AppTextStyles.buttonLarge22Light.copyWith(
-                      color: foregroundColor ?? AppColors.textWhite,
+                      color: foregroundColor ?? context.colorScheme.onPrimary,
                       fontWeight: FontWeight.w600,
                     ),
               ),

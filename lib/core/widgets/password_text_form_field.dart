@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
+import '../theme/theme_context_extension.dart';
 import 'custom_text_form_field.dart';
 
 class PasswordTextFormField extends StatefulWidget {
@@ -61,7 +61,7 @@ class _PasswordTextFormFieldState extends State<PasswordTextFormField> {
         icon: Icon(
           _isObscured ? CupertinoIcons.eye_slash : CupertinoIcons.eye,
           size: 20,
-          color: AppColors.textSecondary,
+          color: context.colorScheme.onSurfaceVariant,
         ),
         splashRadius: 20,
         onPressed: _toggleVisibility,
