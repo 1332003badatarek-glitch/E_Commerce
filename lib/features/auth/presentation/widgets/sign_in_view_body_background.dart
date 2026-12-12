@@ -47,7 +47,7 @@ class SignInViewBodyBackground extends StatelessWidget {
       ],
       child: Padding(
         padding: const EdgeInsets.only(top: 45),
-        child: SingleChildScrollView(child: SignInViewBody()),
+        child: SingleChildScrollView(child: SafeArea(child: SignInViewBody())),
       ),
     );
   }

@@ -36,7 +36,7 @@ class SignUpViewBodyBackground extends StatelessWidget {
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 20),
-        child: SingleChildScrollView(child: SignUpViewBody()),
+        child: SingleChildScrollView(child: SafeArea(child: SignUpViewBody())),
       ),
     );
   }
