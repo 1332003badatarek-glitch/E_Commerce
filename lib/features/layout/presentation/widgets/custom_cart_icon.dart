@@ -1,4 +1,4 @@
-import 'package:e_commerce/core/theme/app_colors.dart';
+import 'package:e_commerce/core/theme/theme_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -16,6 +16,10 @@ class CustomCartIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final Color activeColor =
+        isCartSelected ? colorScheme.onSurface : colorScheme.primary;
+
     return Positioned(
       bottom: bottomPadding + 22,
       child: GestureDetector(
@@ -27,11 +31,10 @@ class CustomCartIcon extends StatelessWidget {
           height: 62,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: isCartSelected ? Colors.black : AppColors.primary,
+            color: activeColor,
             boxShadow: [
               BoxShadow(
-                color: (isCartSelected ? Colors.black : AppColors.primary)
-                    .withValues(alpha: 0.35),
+                color: activeColor.withValues(alpha: 0.35),
                 blurRadius: 14,
                 offset: const Offset(0, 6),
               ),
@@ -39,7 +42,7 @@ class CustomCartIcon extends StatelessWidget {
           ),
           child: Icon(
             isCartSelected ? Iconsax.shopping_cart_copy : Iconsax.shopping_cart,
-            color: Colors.white,
+            color: colorScheme.onPrimary,
             size: 28,
           ),
         ),

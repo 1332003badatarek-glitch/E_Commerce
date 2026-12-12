@@ -22,25 +22,35 @@ class AppTheme {
       fontFamily: AppTextStyles.fontFamilyDefault,
 
       // ==========================================
-      // Color Scheme (Material 3)
+      // Color Scheme (Material 3 - Light Mode)
       // ==========================================
-      colorScheme: const ColorScheme(
-        brightness: Brightness.light,
+      colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         onPrimary: AppColors.textWhite,
-        primaryContainer: AppColors.primaryLight,
-        onPrimaryContainer: AppColors.textPrimary,
+        primaryContainer: AppColors.primaryContainer,
+        onPrimaryContainer: AppColors.primaryContainerText,
         secondary: AppColors.secondary,
         onSecondary: AppColors.textWhite,
         secondaryContainer: AppColors.surface,
         onSecondaryContainer: AppColors.textPrimary,
+        tertiary: AppColors.accentPink,
+        onTertiary: AppColors.white,
         error: AppColors.error,
-        onError: AppColors.textWhite,
-        surface: AppColors.surfaceWhite,
+        onError: AppColors.white,
+        errorContainer: AppColors.errorContainer,
+        onErrorContainer: AppColors.textPrimary,
+        surface: AppColors.background,
         onSurface: AppColors.textPrimary,
         onSurfaceVariant: AppColors.textSecondary,
+        surfaceContainerLowest: AppColors.white,
+        surfaceContainerLow: AppColors.surfaceLow,
+        surfaceContainer: AppColors.surface,
+        surfaceContainerHigh: AppColors.surfaceHigh,
+        surfaceContainerHighest: AppColors.textWhite,
         outline: AppColors.border,
         outlineVariant: AppColors.borderLight,
+        shadow: AppColors.black,
+        scrim: AppColors.black,
       ),
 
       // ==========================================

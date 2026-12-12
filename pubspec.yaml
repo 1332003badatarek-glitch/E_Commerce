@@ -44,6 +44,7 @@ dependencies:
   flutter_svg: ^2.3.0
   font_awesome_icon_class: ^0.0.6
   get_it: ^9.2.1
+  iconsax_flutter: ^1.0.1
   image_picker: ^1.2.1
   json_annotation: ^4.11.0
   json_serializable: ^6.13.1
@@ -108,9 +109,9 @@ flutter:
         #       - asset: fonts/TrajanPro_Bold.ttf
         #         weight: 700
         #
- 
- 
- 
+
+
+
         # For details regarding fonts from package dependencies,
         # see https://flutter.dev/to/font-from-package
 

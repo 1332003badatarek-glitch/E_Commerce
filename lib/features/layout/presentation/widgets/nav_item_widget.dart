@@ -1,5 +1,5 @@
+import 'package:e_commerce/core/theme/theme_context_extension.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 
 class NavItemWidget extends StatelessWidget {
   final IconData activeIcon;
@@ -17,6 +17,10 @@ class NavItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final Color itemColor =
+        isSelected ? colorScheme.onSurface : colorScheme.primary;
+
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -29,7 +33,7 @@ class NavItemWidget extends StatelessWidget {
             Icon(
               isSelected ? activeIcon : inactiveIcon,
               size: 26,
-              color: isSelected ? Colors.black : AppColors.primary,
+              color: itemColor,
             ),
             const SizedBox(height: 5),
             AnimatedContainer(
@@ -38,7 +42,7 @@ class NavItemWidget extends StatelessWidget {
               height: 3,
               width: isSelected ? 14 : 0,
               decoration: BoxDecoration(
-                color: Colors.black,
+                color: colorScheme.onSurface,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),

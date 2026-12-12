@@ -1,3 +1,4 @@
+import 'package:e_commerce/core/theme/theme_context_extension.dart';
 import 'package:e_commerce/features/layout/presentation/widgets/custom_cart_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -17,6 +18,7 @@ class CustomBottomNavBar extends StatelessWidget {
     final double bottomPadding = MediaQuery.of(context).padding.bottom;
     const double barHeight = 68;
     final bool isCartSelected = currentIndex == 2;
+    final colorScheme = context.colorScheme;
 
     return SizedBox(
       height: barHeight + bottomPadding + 24,
@@ -32,13 +34,13 @@ class CustomBottomNavBar extends StatelessWidget {
               right: 12,
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: colorScheme.surface,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(35),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
+                  color: colorScheme.shadow.withValues(alpha: 0.1),
                   blurRadius: 16,
                   offset: const Offset(0, -4),
                 ),
