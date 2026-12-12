@@ -11,4 +11,8 @@ class AppConstants {
       'assets/images/sign_in_middle_right_bubble.svg';
   static const String signInBottomRightBubble =
       'assets/images/sign_in_bottom_right_bubble.svg';
+  static const String homeTopRightLightBubble =
+      'assets/images/home_top_right_light_bubble.svg';
+  static const String homeTopRightPrimaryBubble =
+      'assets/images/home_top_right_primary_bubble.svg';
 }
