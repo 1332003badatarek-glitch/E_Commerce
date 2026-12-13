@@ -3,8 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/helpers/app_constants.dart';
 import '../../../../core/widgets/bubbles_background.dart';
 
-class HomeViewBodyBackground extends StatelessWidget {
-  const HomeViewBodyBackground({super.key});
+class MainLayoutViewBackground extends StatelessWidget {
+  final Widget child;
+  const MainLayoutViewBackground({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class HomeViewBodyBackground extends StatelessWidget {
         ),
       ],
 
-      child: SizedBox(),
+      child: child,
     );
   }
 }

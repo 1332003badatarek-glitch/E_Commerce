@@ -1,4 +1,5 @@
 import 'package:e_commerce/features/layout/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:e_commerce/features/layout/presentation/widgets/main_layout_view_background.dart';
 import 'package:e_commerce/features/products/presentation/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,10 +10,10 @@ class MainLayoutView extends StatelessWidget {
 
   static const List<Widget> _screens = [
     HomeView(),
-    Scaffold(body: Center(child: Text('Wishlist View'))),
-    Scaffold(body: Center(child: Text('Cart View'))),
-    Scaffold(body: Center(child: Text('Categories View'))),
-    Scaffold(body: Center(child: Text('Profile View'))),
+    Center(child: Text('Wishlist View')),
+    Center(child: Text('Cart View')),
+    Center(child: Text('Categories View')),
+    Center(child: Text('Profile View')),
   ];
 
   @override
@@ -20,7 +21,11 @@ class MainLayoutView extends StatelessWidget {
     return BlocBuilder<NavigationCubit, int>(
       builder: (context, currentIndex) {
         return Scaffold(
-          body: IndexedStack(index: currentIndex, children: _screens),
+          body: MainLayoutViewBackground(
+            child: SafeArea(
+              child: IndexedStack(index: currentIndex, children: _screens),
+            ),
+          ),
           extendBody: true,
           bottomNavigationBar: CustomBottomNavBar(
             currentIndex: currentIndex,
