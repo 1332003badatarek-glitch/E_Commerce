@@ -6,6 +6,6 @@ class SignInView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child: Scaffold(body: SignInViewBodyBackground()));
+    return Scaffold(body: SignInViewBodyBackground());
   }
 }

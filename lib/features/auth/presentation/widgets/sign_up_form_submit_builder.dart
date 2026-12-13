@@ -1,4 +1,4 @@
-import 'package:e_commerce/core/helpers/app_snack_bar.dart';
+import 'package:e_commerce/core/widgets/app_snack_bar.dart';
 import 'package:e_commerce/core/routing/routes_names.dart';
 import 'package:e_commerce/core/widgets/custom_button.dart';
 import 'package:e_commerce/features/auth/presentation/manager/sign_up/sign_up_cubit.dart';
