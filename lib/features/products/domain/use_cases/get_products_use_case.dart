@@ -1,17 +1,35 @@
 import 'package:dartz/dartz.dart';
-import 'package:e_commerce/core/use_cases/use_case_interface.dart';
-import 'package:e_commerce/features/products/domain/entities/product_entity.dart';
+import 'package:e_commerce/core/errors/failure.dart';
 import 'package:e_commerce/features/products/domain/repos/products_repo.dart';
-import '../../../../../core/errors/failure.dart';
+import '../../../../core/entities/paginated_data.dart';
+import '../entities/product_entity.dart';
+import '../entities/product_filter_params.dart';
 
+class GetProductsUseCase {
+  final ProductsRepository repository;
 
-class GetProductsUseCase implements UseCase<List<ProductEntity>, NoParams> {
-  final ProductsRepo _productsRepo;
+  const GetProductsUseCase(this.repository);
 
-  GetProductsUseCase(this._productsRepo);
+  Future<Either<Failure, PaginatedData<ProductEntity>>> call({
+    ProductFilterParams params = const ProductFilterParams(),
+  }) async {
+    final result = await repository.getProducts(params: params);
 
-  @override
-  Future<Either<Failure, List<ProductEntity>>> call(NoParams params) async {
-    return await _productsRepo.fetchProducts();
+    return result.map((paginatedData) {
+      final processedItems = paginatedData.items.map(_applyStockRules).toList();
+      return PaginatedData<ProductEntity>(
+        items: processedItems,
+        currentPage: paginatedData.currentPage,
+        totalPages: paginatedData.totalPages,
+      );
+    });
+  }
+
+  ProductEntity _applyStockRules(ProductEntity product) {
+    final calculatedStock = (product.quantity - product.sold).clamp(
+      0,
+      product.quantity,
+    );
+    return product.copyWith(availableStock: calculatedStock);
   }
 }
