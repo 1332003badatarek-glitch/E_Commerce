@@ -52,7 +52,7 @@ lib/
 | **Networking** | `Dio`, `Retrofit` (REST API + JWT Authentication) |
 | **Functional Error Handling** | `dartz` (`Either<Failure, T>`) |
 | **Code Generation** | `build_runner`, `json_serializable`, `retrofit_generator` |
-| **Local Storage** | Secure Storage (Tokens) & Local Storage (Cached User) |
+| **Local Storage** | Secure Storage (Tokens) & Local Storage (Caching) |
 | **Design** | Figma |
 
 ---
