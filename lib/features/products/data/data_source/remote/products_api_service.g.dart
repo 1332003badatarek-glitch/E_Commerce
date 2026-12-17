@@ -1,118 +1,110 @@
-// // GENERATED CODE - DO NOT MODIFY BY HAND
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
-// part of 'products_api_service.dart';
+part of 'products_api_service.dart';
 
-// // dart format off
+// dart format off
 
-// // **************************************************************************
-// // RetrofitGenerator
-// // **************************************************************************
+// **************************************************************************
+// RetrofitGenerator
+// **************************************************************************
 
-// // ignore_for_file: type=lint
-// // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
+// ignore_for_file: type=lint
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
-// class _ProductsApiService implements ProductsApiService {
-//   _ProductsApiService(this._dio, {this.baseUrl, this.errorLogger});
+class _ProductsApiService implements ProductsApiService {
+  _ProductsApiService(this._dio, {this.baseUrl, this.errorLogger});
 
-//   final Dio _dio;
+  final Dio _dio;
 
-//   String? baseUrl;
+  String? baseUrl;
 
-//   final ParseErrorLogger? errorLogger;
+  final ParseErrorLogger? errorLogger;
 
-//   @override
-//   Future<List<ProductModel>> getProducts() async {
-//     final _extra = <String, dynamic>{};
-//     final queryParameters = <String, dynamic>{};
-//     final _headers = <String, dynamic>{};
-//     const Map<String, dynamic>? _data = null;
-//     final _options = _setStreamType<List<ProductModel>>(
-//       Options(method: 'GET', headers: _headers, extra: _extra)
-//           .compose(
-//             _dio.options,
-//             null,
-//             queryParameters: queryParameters,
-//             data: _data,
-//           )
-//           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-//     );
-//     final _result = await _dio.fetch<List<dynamic>>(_options);
-//     late List<ProductModel> _value;
-//     try {
-//       _value = _result.data!
-//           .map((dynamic i) => ProductModel.fromJson(i as Map<String, dynamic>))
-//           .toList();
-//     } on Object catch (e, s) {
-//       errorLogger?.logError(e, s, _options, response: _result);
-//       rethrow;
-//     }
-//     return _value;
-//   }
+  @override
+  Future<ProductsResponseModel> getProducts(
+    Map<String, dynamic> queries,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(queries);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ProductsResponseModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'api/v1/products',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ProductsResponseModel _value;
+    try {
+      _value = ProductsResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
 
-//   @override
-//   Future<List<ProductModel>> filterProductsByPrice({
-//     int? price,
-//     int? minPrice,
-//     int? maxPrice,
-//   }) async {
-//     final _extra = <String, dynamic>{};
-//     final queryParameters = <String, dynamic>{
-//       r'price': price,
-//       r'minPrice': minPrice,
-//       r'maxPrice': maxPrice,
-//     };
-//     queryParameters.removeWhere((k, v) => v == null);
-//     final _headers = <String, dynamic>{};
-//     const Map<String, dynamic>? _data = null;
-//     final _options = _setStreamType<List<ProductModel>>(
-//       Options(method: 'GET', headers: _headers, extra: _extra)
-//           .compose(
-//             _dio.options,
-//             null,
-//             queryParameters: queryParameters,
-//             data: _data,
-//           )
-//           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-//     );
-//     final _result = await _dio.fetch<List<dynamic>>(_options);
-//     late List<ProductModel> _value;
-//     try {
-//       _value = _result.data!
-//           .map((dynamic i) => ProductModel.fromJson(i as Map<String, dynamic>))
-//           .toList();
-//     } on Object catch (e, s) {
-//       errorLogger?.logError(e, s, _options, response: _result);
-//       rethrow;
-//     }
-//     return _value;
-//   }
+  @override
+  Future<ProductDetailsResponseModel> getProductDetails(
+    String productId,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ProductDetailsResponseModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'api/v1/products/${productId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ProductDetailsResponseModel _value;
+    try {
+      _value = ProductDetailsResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
 
-//   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
-//     if (T != dynamic &&
-//         !(requestOptions.responseType == ResponseType.bytes ||
-//             requestOptions.responseType == ResponseType.stream)) {
-//       if (T == String) {
-//         requestOptions.responseType = ResponseType.plain;
-//       } else {
-//         requestOptions.responseType = ResponseType.json;
-//       }
-//     }
-//     return requestOptions;
-//   }
+  RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
+    if (T != dynamic &&
+        !(requestOptions.responseType == ResponseType.bytes ||
+            requestOptions.responseType == ResponseType.stream)) {
+      if (T == String) {
+        requestOptions.responseType = ResponseType.plain;
+      } else {
+        requestOptions.responseType = ResponseType.json;
+      }
+    }
+    return requestOptions;
+  }
 
-//   String _combineBaseUrls(String dioBaseUrl, String? baseUrl) {
-//     if (baseUrl == null || baseUrl.trim().isEmpty) {
-//       return dioBaseUrl;
-//     }
+  String _combineBaseUrls(String dioBaseUrl, String? baseUrl) {
+    if (baseUrl == null || baseUrl.trim().isEmpty) {
+      return dioBaseUrl;
+    }
 
-//     final url = Uri.parse(baseUrl);
+    final url = Uri.parse(baseUrl);
 
-//     if (url.isAbsolute) {
-//       return url.toString();
-//     }
+    if (url.isAbsolute) {
+      return url.toString();
+    }
 
-//     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
-//   }
-// }
+    return Uri.parse(dioBaseUrl).resolveUri(url).toString();
+  }
+}
 
-// // dart format on
+// dart format on

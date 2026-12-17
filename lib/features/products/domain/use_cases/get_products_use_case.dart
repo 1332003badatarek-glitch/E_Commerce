@@ -13,23 +13,6 @@ class GetProductsUseCase {
   Future<Either<Failure, PaginatedData<ProductEntity>>> call({
     ProductFilterParams params = const ProductFilterParams(),
   }) async {
-    final result = await repository.getProducts(params: params);
-
-    return result.map((paginatedData) {
-      final processedItems = paginatedData.items.map(_applyStockRules).toList();
-      return PaginatedData<ProductEntity>(
-        items: processedItems,
-        currentPage: paginatedData.currentPage,
-        totalPages: paginatedData.totalPages,
-      );
-    });
-  }
-
-  ProductEntity _applyStockRules(ProductEntity product) {
-    final calculatedStock = (product.quantity - product.sold).clamp(
-      0,
-      product.quantity,
-    );
-    return product.copyWith(availableStock: calculatedStock);
+    return await repository.getProducts(params: params);
   }
 }

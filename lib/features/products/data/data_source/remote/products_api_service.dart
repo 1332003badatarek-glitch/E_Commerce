@@ -1,21 +1,22 @@
-// import 'package:dio/dio.dart';
-// import 'package:e_commerce/core/network/api_constants.dart';
-// import 'package:e_commerce/features/products/data/models/product_model.dart';
-// import 'package:retrofit/retrofit.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+import '../../../../../core/network/api_constants.dart';
+import '../../models/product_details_response_model.dart';
+import '../../models/products_response_model.dart';
 
-// part 'products_api_service.g.dart';
+part 'products_api_service.g.dart';
 
-// @RestApi()
-// abstract class ProductsApiService {
-//   factory ProductsApiService(Dio dio, {String baseUrl}) = _ProductsApiService;
+@RestApi()
+abstract class ProductsApiService {
+  factory ProductsApiService(Dio dio, {String? baseUrl}) = _ProductsApiService;
 
-//   @GET(ApiConstants.productsEndpoint)
-//   Future<List<ProductModel>> getProducts();
+  @GET(ApiConstants.products)
+  Future<ProductsResponseModel> getProducts(
+    @Queries() Map<String, dynamic> queries,
+  );
 
-//   @GET(ApiConstants.productsEndpoint)
-//   Future<List<ProductModel>> filterProductsByPrice({
-//     @Query(ApiConstants.price) int? price,
-//     @Query(ApiConstants.minPrice) int? minPrice,
-//     @Query(ApiConstants.maxPrice) int? maxPrice,
-//   });
-// }
+  @GET('${ApiConstants.products}/{id}')
+  Future<ProductDetailsResponseModel> getProductDetails(
+    @Path('id') String productId,
+  );
+}
