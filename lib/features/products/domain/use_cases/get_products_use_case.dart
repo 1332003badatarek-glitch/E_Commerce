@@ -6,7 +6,7 @@ import '../entities/product_entity.dart';
 import '../entities/product_filter_params.dart';
 
 class GetProductsUseCase {
-  final ProductsRepository repository;
+  final ProductsRepo repository;
 
   const GetProductsUseCase(this.repository);
 
