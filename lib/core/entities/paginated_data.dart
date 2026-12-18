@@ -1,4 +1,6 @@
-class PaginatedData<T> {
+import 'package:equatable/equatable.dart';
+
+class PaginatedData<T> extends Equatable {
   final List<T> items;
   final int currentPage;
   final int totalPages;
@@ -10,4 +12,7 @@ class PaginatedData<T> {
   });
 
   bool get hasNextPage => currentPage < totalPages;
+
+  @override
+  List<Object?> get props => [items, currentPage, totalPages];
 }

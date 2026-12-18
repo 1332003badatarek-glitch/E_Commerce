@@ -1,4 +1,6 @@
-class ProductFilterParams {
+import 'package:equatable/equatable.dart';
+
+class ProductFilterParams extends Equatable {
   final int page;
   final int limit;
   final String? keyword; //for searching
@@ -52,4 +54,16 @@ class ProductFilterParams {
       sort: clearSort ? null : (sort ?? this.sort),
     );
   }
+
+  @override
+  List<Object?> get props => [
+    page,
+    limit,
+    keyword,
+    categoryIds,
+    brandId,
+    minPrice,
+    maxPrice,
+    sort,
+  ];
 }

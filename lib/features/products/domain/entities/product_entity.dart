@@ -1,4 +1,6 @@
-class ProductEntity {
+import 'package:equatable/equatable.dart';
+
+class ProductEntity extends Equatable {
   final String id;
   final String title;
   final String description;
@@ -44,4 +46,23 @@ class ProductEntity {
   }
 
   bool get isOutOfStock => quantity <= 0;
+
+  @override
+  List<Object?> get props => [
+    id,
+    title,
+    description,
+    price,
+    priceAfterDiscount,
+    imageCover,
+    images,
+    ratingsAverage,
+    ratingsQuantity,
+    quantity,
+    sold,
+    categoryId,
+    categoryName,
+    brandId,
+    brandName,
+  ];
 }
