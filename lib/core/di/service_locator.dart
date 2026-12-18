@@ -7,6 +7,13 @@ import 'package:e_commerce/features/auth/domain/use_cases/sign_up_use_case.dart'
 import 'package:e_commerce/features/auth/presentation/manager/sign_in/sign_in_cubit.dart';
 import 'package:e_commerce/features/auth/presentation/manager/sign_up/sign_up_cubit.dart';
 import 'package:e_commerce/features/layout/presentation/manager/navigation_cubit/navigation_cubit.dart';
+import 'package:e_commerce/features/products/data/data_source/remote/products_api_service.dart';
+import 'package:e_commerce/features/products/data/repos/products_repo_impl.dart';
+import 'package:e_commerce/features/products/domain/repos/products_repo.dart';
+import 'package:e_commerce/features/products/domain/use_cases/get_product_details_use_case.dart';
+import 'package:e_commerce/features/products/domain/use_cases/get_products_use_case.dart';
+import 'package:e_commerce/features/products/presentation/manager/product_details/product_details_cubit.dart';
+import 'package:e_commerce/features/products/presentation/manager/products/products_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -70,79 +77,27 @@ Future<void> setupServiceLocator() async {
 
   getIt.registerFactory(() => NavigationCubit());
 
-  // //! Categories feature
+  //! Products feature
 
-  // // Data Source
-  // getIt.registerLazySingleton<CategoryApiService>(
-  //   () => CategoryApiService(getIt<Dio>()),
-  // );
+  // Data Source
+  getIt.registerLazySingleton<ProductsApiService>(
+    () => ProductsApiService(getIt<Dio>()),
+  );
 
-  // // Repository Implementation
-  // getIt.registerLazySingleton<CategoryRepo>(
-  //   () => CategoryRepoImpl(getIt<CategoryApiService>()),
-  // );
+  // Repository Implementation
+  getIt.registerLazySingleton<ProductsRepo>(
+    () => ProductsRepoImpl(getIt<ProductsApiService>()),
+  );
 
-  // // Use Case
-  // getIt.registerLazySingleton<GetCategoriesUseCase>(
-  //   () => GetCategoriesUseCase(getIt<CategoryRepo>()),
-  // );
+  // Use Cases
+  getIt.registerLazySingleton(() => GetProductsUseCase(getIt<ProductsRepo>()));
+  getIt.registerLazySingleton(
+    () => GetProductDetailsUseCase(getIt<ProductsRepo>()),
+  );
 
-  // // Cubit
-  // getIt.registerFactory<CategoriesCubit>(
-  //   () => CategoriesCubit(getIt<GetCategoriesUseCase>()),
-  // );
-
-  // //! user feature
-
-  // //data source
-  // getIt.registerLazySingleton<UserApiService>(
-  //   () => UserApiService(getIt<Dio>()),
-  // );
-
-  // // Repository Implementation
-  // getIt.registerLazySingleton<UserRepo>(
-  //   () => UserRepoImpl(getIt<UserApiService>(), getIt<CacheHelper>()),
-  // );
-  // //use cases
-  // getIt.registerLazySingleton<GetProfileUseCase>(
-  //   () => GetProfileUseCase(getIt<UserRepo>()),
-  // );
-  // getIt.registerLazySingleton<GetCachedUserProfileUseCase>(
-  //   () => GetCachedUserProfileUseCase(getIt<UserRepo>()),
-  // );
-  // //cubit
-  // getIt.registerFactory(
-  //   () => UserCubit(
-  //     getIt<GetProfileUseCase>(),
-  //     getIt<GetCachedUserProfileUseCase>(),
-  //   ),
-  // );
-
-  // //! Products feature
-
-  // // Data Source
-  // getIt.registerLazySingleton<ProductsApiService>(
-  //   () => ProductsApiService(getIt<Dio>()),
-  // );
-  // // Repository Implementation
-  // getIt.registerLazySingleton<ProductsRepo>(
-  //   () => ProductsRepoImpl(getIt<ProductsApiService>()),
-  // );
-  // // Use Cases
-  // getIt.registerLazySingleton<GetProductsUseCase>(
-  //   () => GetProductsUseCase(getIt<ProductsRepo>()),
-  // );
-
-  // getIt.registerLazySingleton<FilterProductsUseCase>(
-  //   () => FilterProductsUseCase(getIt<ProductsRepo>()),
-  // );
-  // // Cubit
-  // getIt.registerFactory<ProductsCubit>(
-  //   () => ProductsCubit(
-  //     getIt<GetProductsUseCase>(),
-  //     getIt<FilterProductsUseCase>(),
-  //   ),
-  // );
-  // //!modules
-  // getIt.registerFactory<NavigationCubit>(() => NavigationCubit());
+  // Cubits
+  getIt.registerFactory(() => ProductsCubit(getIt<GetProductsUseCase>()));
+  getIt.registerFactory(
+    () => ProductDetailsCubit(getIt<GetProductDetailsUseCase>()),
+  );
 }
